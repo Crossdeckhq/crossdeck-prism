@@ -3,6 +3,11 @@
 All notable changes to **Prism** (`@cross-deck/ai`) — Crossdeck's intelligence layer for AI.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This package follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **`use_project` states it is read-only.** Its description now says up front that it changes nothing in your Crossdeck account and writes no data — it only selects which app later tools read from.
+
 ## [0.4.1] — 2026-07-06
 
 ### Changed
