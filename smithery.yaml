@@ -1,6 +1,7 @@
 # Smithery descriptor — https://smithery.ai/docs
-# Prism runs locally over stdio with a Crossdeck secret key. A hosted, OAuth-protected
-# remote is also available at https://api.cross-deck.com/mcp (no key to paste).
+# Prism runs locally over stdio with a Crossdeck WORKSPACE key (cd_wk_) — one key reads
+# your whole portfolio. A hosted, OAuth-protected remote is also available at
+# https://api.cross-deck.com/mcp (no key to paste).
 startCommand:
   type: stdio
   configSchema:
@@ -10,8 +11,8 @@ startCommand:
     properties:
       crossdeckSecretKey:
         type: string
-        title: Crossdeck secret key
-        description: A secret key (cd_sk_…) from your Crossdeck dashboard → API keys. Server-side only — never a publishable (cd_pub_) key.
+        title: Crossdeck workspace key
+        description: A WORKSPACE key (cd_wk_…) from your Crossdeck dashboard → API keys — Prism is built for it: one key reads every app in your portfolio, with identity. A single-app project key (cd_sk_…) also works but sees only that one app. Server-side only — never a publishable (cd_pub_) key.
       crossdeckApiBase:
         type: string
         title: API base URL (optional)
@@ -25,4 +26,4 @@ startCommand:
       )
     })
   exampleConfig:
-    crossdeckSecretKey: cd_sk_live_xxxxxxxxxxxxxxxxxxxxxxxx
+    crossdeckSecretKey: cd_wk_live_xxxxxxxxxxxxxxxxxxxxxxxx

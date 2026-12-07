@@ -3,6 +3,15 @@
 All notable changes to **Prism** (`@cross-deck/ai`) — Crossdeck's intelligence layer for AI.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This package follows [SemVer](https://semver.org/).
 
+## [0.4.1] — 2026-07-06
+
+### Changed
+- **Directory listings now lead with the WORKSPACE key (`cd_wk_`), not a project secret (`cd_sk_`).** Prism is a portfolio connector — one workspace key reads every app you own, with identity — but the package descriptors that MCP directories ingest (`server.json`, `smithery.yaml`, `README`, `CONTRIBUTING`) described the credential as a single-app `cd_sk_` project key, steering installers to the wrong key type (e.g. Glama's "Deploy Prism" dialog). Re-led every descriptor with `cd_wk_` (whole portfolio + identity — what Prism is for), keeping `cd_sk_` documented as the single-app fallback in the same `CROSSDECK_SECRET_KEY` slot. No code change — the server already accepts either key; this is metadata/labelling only.
+
+### Fixed
+- **Customer rankings now carry lifetime value, an explicit currency, and true per-customer MRR.** `list_customers_ranked` gains `by='ltv'` — rank the book by the SAME maintained Lifetime figure the dashboard customer page shows — and every row now returns `ltvCents` + `currency` alongside `mrrCents`. Two truth bugs fixed: per-customer MRR now SUMS all active subscriptions (a customer with four $5 plans is a $20 customer — it was the max single sub), and amounts are explicitly currency-labelled so an AI can never render USD cents as "R5.00".
+- **Widget domain declared for app submission.** Both widget templates now set `_meta.ui.domain` (+ the `openai/widgetDomain` alias) to `https://api.cross-deck.com` — the unique per-app origin the Apps SDK requires for directory submission (clears the "Widget domain is not set for this template" warning; also enables the widget fullscreen button).
+
 ## [0.4.0] — 2026-07-04
 
 The moat-surfaces release. First published cut of the 0.3.4 work below (which was staged but never published) **plus** the Phase-2 moat tools. `npm` goes 0.3.3 → 0.4.0.

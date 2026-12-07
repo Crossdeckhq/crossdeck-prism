@@ -122,7 +122,7 @@ export function registerCrossdeckTools(server: McpServer, ctx: ToolContext): voi
     {
       title: "Select the current app",
       description:
-        "Read-only. Selects which app subsequent tools read from — it changes NOTHING in your Crossdeck account and writes no data; think of it as `cd` for the conversation. Sets the current app so later tools default to it without repeating `project`. Behaves as session state: it persists until you call this again and applies to every subsequent tool call. Returns { currentProject } — the project id now in effect. Use when the user says 'switch to <app>' or names an app to focus on; call list_projects first for valid ids. No effect with a single-app key (the project is fixed).",
+        "Set the current app for this conversation so later tools default to it without repeating `project`. Behaves as session state: it persists until you call this again and applies to every subsequent tool call. Returns { currentProject } — the project id now in effect. Use when the user says 'switch to <app>' or names an app to focus on; call list_projects first for valid ids. No effect with a single-app key (the project is fixed).",
       inputSchema: { project: z.string().min(1).describe("The project id to make current, copied from list_projects (e.g. 'proj_3a8f137bccdd4f').") },
       annotations: RO,
     },
@@ -211,10 +211,10 @@ export function registerCrossdeckTools(server: McpServer, ctx: ToolContext): voi
     {
       title: "Rank customers by read-cost or revenue",
       description:
-        "Pivot the whole customer book by an axis Crossdeck owns and rank it — the cross-layer question no single tool answers: 'which paying customers cost me the most in database reads?'. by='read_cost' ranks by metered reads over the window; by='mrr' ranks by monthly revenue. Filter with segment='paying'|'non_paying'|'all'. Each row carries your own user id, monthly revenue (cents), paying flag, and read-cost — joined by identity. Rows are your own identifiers only, never emails/names. Read-cost that isn't instrumented comes back as coverage.state='not_instrumented' (a blind spot), never a misleading empty ranking. Use for 'who are my most expensive paying users' or 'top customers by revenue'.",
+        "Pivot the whole customer book by an axis Crossdeck owns and rank it — the cross-layer question no single tool answers. by='read_cost' ranks by metered reads over the window; by='mrr' ranks by monthly revenue; by='ltv' ranks by LIFETIME value (the same maintained figure the dashboard customer page shows as 'Lifetime'). Filter with segment. Each row carries your own user id, mrrCents (SUM of the customer's active subscriptions, interval-normalised to monthly), ltvCents (lifetime value to date), an explicit `currency` (ALWAYS present the amounts in that currency — never assume the reader's local currency), a paying flag, and read-cost — joined by identity. Rows are your own identifiers only, never emails/names. Use for 'who is my most valuable customer' (by='ltv'), 'top customers by revenue' (by='mrr'), or 'most expensive users in reads' (by='read_cost').",
       inputSchema: {
         project: projectArg,
-        by: z.enum(["read_cost", "mrr"]).optional().describe("Ranking axis: 'read_cost' (metered reads, default) or 'mrr' (monthly revenue)."),
+        by: z.enum(["read_cost", "mrr", "ltv"]).optional().describe("Ranking axis: 'read_cost' (metered reads, default), 'mrr' (current monthly revenue), or 'ltv' (lifetime value — matches the dashboard's per-customer Lifetime figure)."),
         segment: z.enum(["paying", "non_paying", "all"]).optional().describe("Which customers to include (default 'all')."),
         limit: z.number().int().min(1).max(100).optional().describe("Rows to return (1–100, default 25), highest-ranked first."),
         days: z.number().int().min(1).max(90).optional().describe("Read-cost look-back window in days (1–90, default 30)."),

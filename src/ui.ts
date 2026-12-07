@@ -68,13 +68,21 @@ const MOAT_URI = "ui://crossdeck/moat-dashboard";
 // (matches OpenAI's reference example). Declared in BOTH the standard `ui.csp`
 // (camelCase, preferred) and the legacy `openai/widgetCSP` (snake_case) forms so
 // the CSP is honoured across ChatGPT / Apps-SDK versions.
+// `domain` (+ the `openai/widgetDomain` alias): the unique per-app origin the
+// Apps SDK REQUIRES for directory submission — ChatGPT renders the widget under
+// <domain>.web-sandbox.oaiusercontent.com (also enables fullscreen). Without it
+// the connector settings warn "Widget domain is not set for this template.
+// A unique domain is required for app submission."
+const WIDGET_DOMAIN = "https://api.cross-deck.com";
 const WIDGET_CSP_META = {
   ui: {
+    domain: WIDGET_DOMAIN,
     csp: {
       connectDomains: [] as string[],
       resourceDomains: ["https://*.oaistatic.com"],
     },
   },
+  "openai/widgetDomain": WIDGET_DOMAIN,
   "openai/widgetCSP": {
     connect_domains: [] as string[],
     resource_domains: ["https://*.oaistatic.com"],

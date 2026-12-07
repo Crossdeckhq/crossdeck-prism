@@ -12,8 +12,9 @@ npm test           # node --test over the built tests
 npm run dev        # tsc --watch
 ```
 
-Run it locally against your own Crossdeck project by setting `CROSSDECK_SECRET_KEY` (a `cd_sk_`
-key from your dashboard → API keys) and pointing your MCP client at the `crossdeck-ai` command.
+Run it locally by setting `CROSSDECK_SECRET_KEY` to a `cd_wk_` **workspace** key (reads your whole
+portfolio — the way Prism is meant to run) or a `cd_sk_` single-app project key, from your
+dashboard → API keys, and pointing your MCP client at the `crossdeck-ai` command.
 
 ## Principles
 

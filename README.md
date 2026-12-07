@@ -10,9 +10,9 @@
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth_2.1_%E2%80%A2_PKCE-2ea44f.svg)](#security)
 [![Read-only](https://img.shields.io/badge/Tools-read--only-2ea44f.svg)](#tools)
 
-*"Which paying customer did this crash hit, and how much revenue is at risk?" — one question, answered across error, identity, and revenue. No single-layer tool can do that.*
-
 [**What Prism does →**](https://cross-deck.com/prism/) · [Developer docs](https://cross-deck.com/docs/prism/) · [Crossdeck](https://cross-deck.com)
+
+*"Which paying customer did this crash hit, and how much revenue is at risk?" — one question, answered across error, identity, and revenue. No single-layer tool can do that.*
 
 </div>
 
@@ -71,7 +71,7 @@ Add it as a connector in your client, sign in with your Crossdeck account, pick 
 
 Or open your dashboard at **app.cross-deck.com → Developers → Prism → Connect AI** for one-click "Add to Claude / ChatGPT / Cursor".
 
-### Local (Claude Desktop / Cursor / Claude Code) — stdio + a secret key
+### Local (Claude Desktop / Cursor / Claude Code) — stdio + a workspace key
 
 No install step — `npx` fetches the package **and its dependencies** on each launch, so it
 self-heals and stays current (nothing local to go stale):
@@ -82,13 +82,13 @@ self-heals and stays current (nothing local to go stale):
     "crossdeck": {
       "command": "npx",
       "args": ["-y", "@cross-deck/ai"],
-      "env": { "CROSSDECK_SECRET_KEY": "cd_sk_live_…" }
+      "env": { "CROSSDECK_SECRET_KEY": "cd_wk_live_…" }
     }
   }
 }
 ```
 
-Use a **secret** key (`cd_sk_`) from your dashboard → API keys — never a publishable (`cd_pub_`) one. `CROSSDECK_API_BASE` overrides the endpoint (e.g. sandbox).
+Use a **workspace** key (`cd_wk_`) from your dashboard → API keys — one key reads your whole portfolio (every app), with identity, which is what Prism is for. A single-app project key (`cd_sk_`) also works in the same `CROSSDECK_SECRET_KEY` slot but sees only that one app. Never a publishable (`cd_pub_`) one. `CROSSDECK_API_BASE` overrides the endpoint (e.g. sandbox).
 
 > **If the connector shows "failed" / "Server disconnected" — two known causes, both fixable:**
 >
